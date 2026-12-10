@@ -20,8 +20,8 @@
   var LAJU_PUTAR = 0.6;        // radian per detik: satu putaran penuh sekitar 10 detik
   var PUTAR_GULIR = 0.0006;    // tambahan putaran per piksel digulir
 
-  // Bentuk pembuka tiap halaman: 0 gedung, 1 kunci, 2 kasur, 3 meja, 4 wifi, 5 pintu, 6 tulisan.
-  var BENTUK_HALAMAN = { beranda: 0, kamar: 2, detail: 3, testimoni: 5, tentang: 6, login: 1 };
+  // Bentuk pembuka tiap halaman: 0 gedung, 1 kunci, 2 meja, 3 wifi, 4 pintu, 5 tulisan.
+  var BENTUK_HALAMAN = { beranda: 0, kamar: 1, detail: 2, testimoni: 4, tentang: 5, login: 1 };
   var rute = 'beranda', gantiBentuk = null;
 
   function muatSkrip(src, lalu) {

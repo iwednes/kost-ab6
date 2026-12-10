@@ -3,10 +3,10 @@
    Mesin partikel sama dengan website Mixmax Souvenir, warna dan bentuknya milik AB6.
    File yang sama juga berjalan sebagai Web Worker, supaya menghitung
    30.000 titik per bentuk tidak pernah membuat halaman macet.
-   Bentuk: 0 gedung, 1 kunci, 2 kasur, 3 meja belajar, 4 wifi, 5 pintu, 6 tulisan.
+   Bentuk: 0 gedung, 1 kunci, 2 meja belajar, 3 wifi, 4 pintu, 5 tulisan.
    ============================================================ */
 (function (root) {
-  var N = 30000, JUMLAH = 7, TEKS = JUMLAH - 1;
+  var N = 30000, JUMLAH = 6, TEKS = JUMLAH - 1;
   var rnd = Math.random, TAU = Math.PI * 2;
 
   /* ---------- Bentuk: N titik, satu titik = [x, y, z, glow]; glow 1 = menyala sendiri ---------- */
@@ -143,28 +143,6 @@
     ]);
   }
 
-  /* Tempat tidur: sandaran, kasur, dua bantal, dan selimut yang terlipat */
-  function makeKasur(){
-    var P = 1.5, L = 0.98, ATAS = 0.06;
-    function ombak(x, z){ return 0.022*Math.sin(x*4.2 + z*1.7) + 0.014*Math.sin(x*9 - z*3); }
-    function selimut(){
-      var k = rnd(), x = -0.28 + rnd()*(P + 0.32), z = (rnd()*2 - 1)*(L + 0.02);
-      if (k < 0.62) return [x, ATAS + 0.05 + ombak(x, z), z];
-      if (k < 0.92){ var y = ATAS - rnd()*0.42; return [x, y, (rnd() < 0.5 ? -1 : 1)*(L + 0.03 + 0.01*Math.sin(x*8))]; }
-      return [P + 0.04, ATAS - rnd()*0.42, z];
-    }
-    function lipatan(){ var a = rnd()*Math.PI, z = (rnd()*2 - 1)*(L + 0.02); return [-0.28 + Math.cos(a)*0.09, ATAS + 0.05 + Math.sin(a)*0.09, z]; }
-    function bantal(z){ return function(){ return bola(-1.03, ATAS + 0.13, z, 0.36, 0.14, 0.38); }; }
-    function kaki(x, z){ return function(){ return tabung(x, z, 0.05, -1.05, -0.72); }; }
-    return susun([
-      [15, function(){ return kotak(-1.55, P + 0.05, -0.72, -0.42, -L - 0.03, L + 0.03); }],     // rangka
-      [12, function(){ return kotak(-1.5, P, -0.42, ATAS, -L, L); }],                             // kasur
-      [32, selimut], [5, lipatan], [9, bantal(-0.46)], [9, bantal(0.46)],
-      [14, function(){ return kotak(-1.68, -1.56, -1.05, 1.02, -L - 0.08, L + 0.08); }],          // sandaran
-      [1, kaki(-1.46, -0.9)], [1, kaki(-1.46, 0.9)], [1, kaki(1.46, -0.9)], [1, kaki(1.46, 0.9)]
-    ]);
-  }
-
   /* Meja belajar: laci, laptop, tumpukan buku, dan lampu baca yang menyala */
   function makeMeja(){
     var ATAS = 0.2, HX = -0.72, HY = 1.32, HZ = -0.05;
@@ -280,7 +258,6 @@
 
   var RESEP = [
     function () { return yaw(makeKunci(), 0.5); },
-    function () { return yaw(makeKasur(), 0.62); },
     function () { return yaw(makeMeja(), -0.42); },
     function () { return makeWifi(); },
     function () { return yaw(makePintu(), -0.3); }
