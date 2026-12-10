@@ -9,8 +9,6 @@
 (function () {
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (navigator.connection && navigator.connection.saveData) return;
-  var latar3d = document.getElementById('latar3d');
-  if (!latar3d) return;
 
   var kecil = window.innerWidth < 760;
   var JANGKAU = 150;                 // px: jarak kursor mulai mendorong bola
@@ -90,7 +88,7 @@
   }
 
   var kanvasLatar = buatKanvas('kunang-latar');
-  latar3d.parentNode.insertBefore(kanvasLatar, latar3d.nextSibling);   // tepat di atas latar 3D, di bawah isi halaman
+  document.body.insertBefore(kanvasLatar, document.body.firstChild);   // di bawah isi halaman
   var lapisan = [buatLapisan(kanvasLatar, { tambah: false, ukur: [9, 26], gulir: true, dpr: 1, bola: kecil ? 36 : 70, debu: 0, sinar: SINAR_SAGE })];
 
   /* Banner digambar ulang setiap datanya berubah, jadi kanvasnya dipasang dari app.js sesudah digambar. */

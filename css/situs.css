@@ -23,10 +23,8 @@
   --t: 200ms ease;
 }
 
-/* ---------- Latar Beranda: objek 3D dan kunang-kunang ---------- */
-#latar3d, .kunang-latar { position: fixed; top: 0; left: 0; z-index: -1; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; }
-#latar3d { opacity: 0; transition: opacity 900ms ease; }
-#latar3d.siap { opacity: 1; }
+/* ---------- Latar: kunang-kunang ---------- */
+.kunang-latar { position: fixed; top: 0; left: 0; z-index: -1; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; }
 .kunang-hero { position: absolute; inset: 0; z-index: 2; display: block; width: 100%; height: 100%; pointer-events: none; }
 #konten-utama { padding-top: 77px; }
 .halaman { font: 400 16px/1.55 var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
@@ -496,7 +494,7 @@ html.lenis, html.lenis body { height: auto; }
 .gp-frame { position: absolute; inset: 0; overflow: hidden; }
 .gp .pimg img { transition: transform 1.4s var(--gp-ease); }
 
-/* kartu kini tanpa kotak kaca, jadi teks diberi pendar krem tipis supaya tetap terbaca di atas partikel latar 3D */
+/* kartu kini tanpa kotak kaca, jadi teks diberi pendar krem tipis supaya tetap terbaca di atas kunang-kunang */
 .gp .pbody { width: calc(100% - 2rem); padding: 24px 0 0; gap: 0; flex: none; text-shadow: 0 0 14px rgba(247, 249, 245, 0.95), 0 0 3px rgba(247, 249, 245, 0.9); transition: transform .8s var(--gp-ease); }
 @media (min-width: 1024px) { .gp .pbody { padding-top: 32px; } }
 .gp .pmeta { justify-content: flex-start; gap: 12px; }
@@ -581,8 +579,8 @@ html.lenis, html.lenis body { height: auto; }
 /* ============================================================
    Bagian khusus AB6 (tidak ada padanannya di Mixmax)
    ============================================================ */
-/* Latar 3D dan kunang-kunang tampil di semua halaman */
-#latar3d, .kunang-latar { display: block; }
+/* Kunang-kunang tampil di semua halaman */
+.kunang-latar { display: block; }
 #konten-utama, #lapisan-login, #lapisan-admin { background: transparent !important; }
 .gs-hdr-gelap .hdr-cek { background: var(--terang); color: var(--ink); border-color: var(--terang); box-shadow: none; }
 .gs-hdr-gelap .hdr .ikon-admin { color: var(--terang); }

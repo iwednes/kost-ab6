@@ -73,5 +73,5 @@
 #akar-modal h2, #akar-modal h3 { font-family: var(--serif); font-style: normal; font-weight: 500; }
 #akar-modal [class*="font-body"], #akar-modal [class*="font-label"] { font-family: var(--sans); letter-spacing: 0; }
 
-/* Panel berwarna transparan diberi dasar padat supaya terbaca di atas objek 3D */
+/* Panel berwarna transparan diberi dasar padat supaya terbaca di atas kunang-kunang */
 #lapisan-admin main [class*="bg-primary-fixed/"], #lapisan-admin main [class*="bg-tertiary-fixed/"], #lapisan-admin main [class*="bg-secondary-fixed/"], #lapisan-admin main [class*="bg-surface-container/"] { background-color: var(--aksen-c); }

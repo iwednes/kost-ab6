@@ -589,7 +589,6 @@ async function navigasi(nama, param, opsi) {
   tutupSidebar();
   tutupPanelTopbar();
 
-  aturLatarHalaman(nama);
   const lapisan = lapisanUntuk(nama);
   ['publik', 'login', 'admin'].forEach(l => { $('#lapisan-' + l).hidden = l !== lapisan; });
   $$('.halaman').forEach(h => { h.hidden = h.dataset.halaman !== nama; });
@@ -625,12 +624,6 @@ async function navigasi(nama, param, opsi) {
     perbaruiKerangkaAdmin();
     pastikanDataAdmin();
   }
-}
-
-/** Objek 3D berganti bentuk mengikuti halaman yang terbuka */
-function aturLatarHalaman(nama) {
-  document.body.classList.toggle('di-beranda', nama === 'beranda');
-  if (window.LatarAB6) LatarAB6.bentuk(nama);
 }
 
 function perbaruiMenuAktif(nama) {
@@ -4785,7 +4778,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) kirim
 setInterval(() => { if (S.rute.nama === 'beranda') kirimStatBanner(); }, 120000);
 
 /** Penanda versi frontend — muncul di konsol agar mudah memastikan versi terbaru sudah terpasang */
-const VERSI_FRONTEND = '3.5.2';
+const VERSI_FRONTEND = '3.5.3';
 
 function mulaiAplikasi() {
   console.info('[Kost AB6] Frontend v' + VERSI_FRONTEND + ' siap');

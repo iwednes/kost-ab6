@@ -18,8 +18,6 @@ js/api.js         ← panggil(): fetch ke GAS (GET untuk data publik, POST text/
 js/app.js         ← seluruh logika SPA
 js/gerak-situs.js ← animasi situs: header, menu samping, gulir halus, kemunculan isi
 js/video-banner.js ← video banner 5 detik: unggah di admin dan pemutaran di Beranda
-js/latar3d.js     ← objek 3D di belakang semua halaman
-js/bentuk3d.js    ← bentuk dan shader partikel objek 3D
 js/kunang.js      ← kunang-kunang di semua halaman, termasuk menu admin
 .nojekyll         ← matikan pemrosesan Jekyll di GitHub Pages
 ```
@@ -36,7 +34,7 @@ git commit -m "Deskripsi perubahan"
 git push
 ```
 
-GitHub Pages memperbarui situs dalam 1–2 menit. Jika masih tampil versi lama, tekan Ctrl+Shift+R. Versi yang aktif tercetak di konsol browser: `[Kost AB6] Frontend v3.5.2 siap`.
+GitHub Pages memperbarui situs dalam 1–2 menit. Jika masih tampil versi lama, tekan Ctrl+Shift+R. Versi yang aktif tercetak di konsol browser: `[Kost AB6] Frontend v3.5.3 siap`.
 
 ## Tailwind
 
